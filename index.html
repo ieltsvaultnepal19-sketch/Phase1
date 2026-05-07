@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>IELTSVaultNepal – Complete IELTS Prep Platform</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f0f4f8;
+      color: #1e2a3e;
+      line-height: 1.5;
+    }
+
+    /* ---------- LOGIN SCREEN ---------- */
+    #login-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2b3d 0%, #1e4a6e 100%);
+    }
+    .login-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+      width: 400px;
+      text-align: center;
+    }
+    .login-logo {
+      width: 180px;
+      margin-bottom: 1.5rem;
+    }
+    .login-card h2 {
+      color: #0f2b3d;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 10px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 2rem;
+      font-size: 1rem;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+    .login-card input:focus {
+      outline: none;
+      border-color: #1e3a5f;
+      box-shadow: 0 0 0 2px rgba(30,58,95,0.1);
+    }
+    .login-card button {
+      width: 100%;
+      padding: 12px;
+      background: #1e3a5f;
+      color: white;
+      border: none;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.2s;
+    }
+    .login-card button:hover {
+      background: #2c5282;
+    }
+    .error-msg {
+      color: #dc2626;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+    .demo-note {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1rem;
+    }
+
+    /* ---------- MAIN APP CONTAINER ---------- */
+    #app-container {
+      display: none;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 280px;
+      height: 100%;
+      background: #ffffff;
+      border-right: 1px solid #e9edf2;
+      padding: 2rem 1rem;
+      overflow-y: auto;
+      z-index: 10;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 20px rgba(0,0,0,0.02);
+    }
+    .sidebar-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .sidebar-logo img {
+      max-width: 180px;
+      height: auto;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin: 6px 0;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .sidebar nav a i {
+      width: 24px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: #eef2ff;
+      color: #1e3a5f;
+    }
+    .sidebar nav a.active {
+      border-left: 3px solid #1e3a5f;
+      background: #eef2ff;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      margin-left: 280px;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px -8px rgba(0,0,0,0.1);
+    }
+    .stat-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5b6e8c;
+      margin-bottom: 0.75rem;
+    }
+    .stat-card .value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0f2b3d;
+    }
+
+    /* BUTTONS & QUICK ACTIONS */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .btn {
+      background: #1e3a5f;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #1e3a5f;
+      color: #1e3a5f;
+    }
+    .btn-outline:hover {
+      background: #1e3a5f;
+      color: white;
+    }
+
+    /* PLACEHOLDER CARD */
+    .placeholder-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .coming-soon {
+      text-align: center;
+      padding: 3rem;
+      color: #5b6e8c;
+      background: white;
+      border-radius: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+      .mobile-menu-btn {
+        display: block;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 20;
+        background: #1e3a5f;
+        color: white;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+    .mobile-menu-btn {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-card">
+    <img id="login-logo-img" src="logo.jpg" alt="IELTSVaultNepal" class="login-logo" style="display: none;">
+    <h2><i class="fas fa-graduation-cap"></i> IELTSVaultNepal</h2>
+    <p style="margin-bottom: 1rem; color: #475569;">Login to access your dashboard</p>
+    <input type="text" id="login-username" placeholder="Username" autocomplete="off">
+    <input type="password" id="login-password" placeholder="Password">
+    <button id="login-btn">Login</button>
+    <div id="login-error" class="error-msg"></div>
+    <div class="demo-note">
+      <i class="fas fa-info-circle"></i> Demo accounts: <strong>student1</strong>, <strong>student2</strong>, <strong>student3</strong><br>
+      Password: <strong>ielts123</strong>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP CONTAINER -->
+<div id="app-container">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img id="sidebar-logo-img" src="logo.jpg" alt="IELTSVaultNepal" style="max-width: 180px;">
+    </div>
+    <nav>
+      <a href="#" data-section="dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="#" data-section="diagnostic"><i class="fas fa-stethoscope"></i> Diagnostic Test</a>
+      <a href="#" data-section="planner"><i class="fas fa-calendar-alt"></i> Study Planner</a>
+      <a href="#" data-section="practice"><i class="fas fa-headphones"></i> Section Practice</a>
+      <a href="#" data-section="vocab"><i class="fas fa-book-open"></i> Vocabulary</a>
+      <a href="#" data-section="grammar"><i class="fas fa-language"></i> Grammar</a>
+      <a href="#" data-section="writing"><i class="fas fa-pen-fancy"></i> Writing Lab</a>
+      <a href="#" data-section="mocktests"><i class="fas fa-file-alt"></i> Mock Tests</a>
+      <a href="#" data-section="progress"><i class="fas fa-chart-line"></i> Progress</a>
+      <a href="#" data-section="library"><i class="fas fa-database"></i> Library</a>
+    </nav>
+  </div>
+
+  <!-- MOBILE MENU BUTTON -->
+  <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content" id="main-content">
+    <!-- Dashboard will be injected here -->
+    <div class="coming-soon">Loading...</div>
+  </div>
+</div>
+
+<script>
+  // ---------- HARDCODED USERS ----------
+  const users = {
+    student1: 'ielts123',
+    student2: 'ielts123',
+    student3: 'ielts123'
+  };
+  let currentUser = null;
+
+  // Helper: load a section (placeholder for future phases)
+  function loadSection(sectionName) {
+    const main = document.getElementById('main-content');
+    if (sectionName === 'dashboard') {
+      renderDashboard();
+    } else {
+      main.innerHTML = `
+        <div class="coming-soon">
+          <i class="fas fa-hard-hat" style="font-size: 3rem; margin-bottom: 1rem; color: #1e3a5f;"></i>
+          <h2>${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)} Section</h2>
+          <p>This feature is coming soon in Phase 2 – stay tuned!</p>
+          <button class="btn btn-secondary" onclick="loadSection('dashboard')">Back to Dashboard</button>
+        </div>
+      `;
+    }
+    // highlight active menu item
+    document.querySelectorAll('.sidebar nav a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('data-section') === sectionName) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  // Dashboard rendering (skeleton with stats)
+  function renderDashboard() {
+    const main = document.getElementById('main-content');
+    main.innerHTML = `
+      <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2rem; font-weight: 700; color: #0f2b3d;">Welcome, ${currentUser} 👋</h1>
+        <p style="color: #475569;">Track your progress, start your diagnostic test, and plan your study journey.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>🎯 Overall Band</h3>
+          <div class="value">—</div>
+          <small>Take diagnostic to start</small>
+        </div>
+        <div class="stat-card">
+          <h3>📚 Study Sessions</h3>
+          <div class="value">0</div>
+          <small>Complete your first practice</small>
+        </div>
+        <div class="stat-card">
+          <h3>🔥 Streak</h3>
+          <div class="value">0</div>
+          <small>Login daily to build streak</small>
+        </div>
+        <div class="stat-card">
+          <h3>📝 Mock Tests</h3>
+          <div class="value">0/5</div>
+          <small>Complete mock exams</small>
+        </div>
+      </div>
+      <div class="placeholder-card">
+        <h3>⚡ Quick Actions</h3>
+        <div class="quick-actions">
+          <button class="btn" onclick="loadSection('diagnostic')">Take Diagnostic Test</button>
+          <button class="btn btn-secondary" onclick="loadSection('planner')">Create Study Plan</button>
+          <button class="btn btn-secondary" onclick="loadSection('practice')">Start Practice</button>
+        </div>
+      </div>
+      <div class="placeholder-card">
+        <h3>📌 Your Next Step</h3>
+        <p>Complete the <strong>Diagnostic Test</strong> to get your estimated band score and a personalised study plan.</p>
+        <p style="margin-top: 0.75rem; color: #5b6e8c;">Phase 2 will add full diagnostic with Listening, Reading, Writing, Speaking.</p>
+      </div>
+    `;
+  }
+
+  // ----- LOGIN HANDLER -----
+  document.getElementById('login-btn').addEventListener('click', () => {
+    const username = document.getElementById('login-username').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value;
+    if (users[username] && users[username] === password) {
+      currentUser = username;
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-container').style.display = 'block';
+      loadSection('dashboard');
+    } else {
+      document.getElementById('login-error').innerText = 'Invalid username or password. Use student1/2/3 and password ielts123';
+    }
+  });
+
+  // Enter key login
+  const pwdField = document.getElementById('login-password');
+  pwdField.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      document.getElementById('login-btn').click();
+    }
+  });
+
+  // Mobile sidebar toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const sidebar = document.getElementById('sidebar');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+  }
+
+  // Expose loadSection globally for inline buttons
+  window.loadSection = loadSection;
+</script>
+</body>
+</html>
